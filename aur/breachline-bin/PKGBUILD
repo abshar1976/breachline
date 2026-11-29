@@ -1,0 +1,26 @@
+# Maintainer: abshar1976 <217460053+abshar1976 at users dot noreply dot github dot com>
+pkgname=breachline-bin
+pkgver=1.6.1
+pkgrel=1
+pkgdesc="Round-based tactical FPS built for 4 GB GPUs, with ray-traced lighting on NVIDIA RTX cards"
+arch=('x86_64')
+url="https://github.com/abshar1976/breachline"
+license=('LicenseRef-Freeware')
+depends=('gtk3' 'nss' 'alsa-lib' 'libxss' 'libxtst' 'mesa')
+provides=('breachline')
+conflicts=('breachline')
+options=('!strip' '!debug')
+source=("Breachline-${pkgver}-Linux-x64.tar.gz::https://github.com/abshar1976/breachline/releases/download/v${pkgver}/Breachline-${pkgver}-Linux-x64.tar.gz"
+        "breachline.desktop")
+sha256sums=('46a74ce1656c5801b32ae923a3e608b7fec2b4be0dffbb1c97bed73e5b418ef0'
+            'f17beff8039b82efbc331bbf46fe1ab7d9c70bc1ea3cf3d8ddd99f39a73f538f')
+
+package() {
+  install -d "${pkgdir}/opt/breachline"
+  cp -r "${srcdir}/breachline-${pkgver}-linux-x64/." "${pkgdir}/opt/breachline/"
+  chmod 4755 "${pkgdir}/opt/breachline/chrome-sandbox"
+  install -d "${pkgdir}/usr/bin"
+  ln -s /opt/breachline/breachline "${pkgdir}/usr/bin/breachline"
+  install -Dm644 "${srcdir}/breachline.desktop" "${pkgdir}/usr/share/applications/breachline.desktop"
+  install -Dm644 "${pkgdir}/opt/breachline/breachline.png" "${pkgdir}/usr/share/pixmaps/breachline.png"
+}

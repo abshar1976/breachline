@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Breachline
+Comment=Round-based tactical first-person shooter
+Exec=breachline %U
+Icon=breachline
+Terminal=false
+Type=Application
+Categories=Game;ActionGame;
+StartupWMClass=Breachline

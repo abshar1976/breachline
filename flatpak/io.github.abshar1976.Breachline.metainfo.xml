@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.abshar1976.Breachline</id>
+  <name>Breachline</name>
+  <summary>Tactical shooter with ray-traced lighting, built for 4 GB GPUs</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <developer id="io.github.abshar1976">
+    <name>abshar1976</name>
+  </developer>
+  <description>
+    <p>Breachline is a free tactical first-person shooter. Fight waves of enemies or play Team Deathmatch on three maps, alone against bots or with friends over the network.</p>
+    <ul>
+      <li>Three maps: Depot, a desert compound; Outpost, a walled village; Freight, a container port with gantry cranes</li>
+      <li>Bots with four difficulty levels that take cover, flank, call out your position and pre-aim corners</li>
+      <li>Multiplayer: Co-op Waves and Team Deathmatch over LAN or the internet, with bots filling empty slots</li>
+      <li>Ray-traced sun shadows, bounce light and reflections on NVIDIA RTX GPUs</li>
+      <li>Scanned weapons, motion-captured soldiers and photographed surfaces, tuned to run on 4 GB graphics cards</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.abshar1976.Breachline.desktop</launchable>
+  <url type="homepage">https://github.com/abshar1976/breachline</url>
+  <url type="bugtracker">https://github.com/abshar1976/breachline/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/abshar1976/breachline/main/screenshots/hero.jpg</image>
+      <caption>The Depot map at midday</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/abshar1976/breachline/main/screenshots/gameplay.jpg</image>
+      <caption>A firefight in the Depot yard</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/abshar1976/breachline/main/screenshots/rt-on.jpg</image>
+      <caption>Ray-traced sun shadows, bounce light and reflections</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/abshar1976/breachline/main/screenshots/warehouse-rt.jpg</image>
+      <caption>The warehouse with ray tracing on</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Game</category>
+    <category>ActionGame</category>
+  </categories>
+  <keywords>
+    <keyword>fps</keyword>
+    <keyword>shooter</keyword>
+    <keyword>multiplayer</keyword>
+  </keywords>
+  <content_rating type="oars-1.1">
+    <content_attribute id="violence-realistic">intense</content_attribute>
+    <content_attribute id="violence-bloodshed">mild</content_attribute>
+  </content_rating>
+  <requires>
+    <display_length compare="ge">768</display_length>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </requires>
+  <branding>
+    <color type="primary" scheme_preference="light">#f2a23a</color>
+    <color type="primary" scheme_preference="dark">#5c3a10</color>
+  </branding>
+  <releases>
+    <release version="1.6.1" date="2026-11-29">
+      <description>
+        <p>Ray tracing on Apple M4 Macs, faster and cleaner ray-traced lighting, two new maps, smarter bots and multiplayer.</p>
+      </description>
+    </release>
+  </releases>
+</component>

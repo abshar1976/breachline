@@ -1,0 +1,25 @@
+# GitHub Actions: builds Breachline.flatpak (a single-file bundle) and attaches it to the release.
+# Copy to .github/workflows/flatpak.yml in the https://github.com/abshar1976/breachline repository.
+name: Flatpak bundle
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+jobs:
+  flatpak:
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-24.08
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - uses: flathub-infra/flatpak-github-actions/flatpak-builder@master
+        with:
+          bundle: Breachline-1.6.1-Linux-x86_64.flatpak
+          manifest-path: flatpak/io.github.abshar1976.Breachline.yml
+          cache-key: flatpak-builder-${{ github.sha }}
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" Breachline-1.6.1-Linux-x86_64.flatpak --clobber --repo "${{ github.repository }}"

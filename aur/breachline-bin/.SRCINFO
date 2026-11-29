@@ -1,0 +1,23 @@
+pkgbase = breachline-bin
+	pkgdesc = Round-based tactical FPS built for 4 GB GPUs, with ray-traced lighting on NVIDIA RTX cards
+	pkgver = 1.6.1
+	pkgrel = 1
+	url = https://github.com/abshar1976/breachline
+	arch = x86_64
+	license = LicenseRef-Freeware
+	depends = gtk3
+	depends = nss
+	depends = alsa-lib
+	depends = libxss
+	depends = libxtst
+	depends = mesa
+	provides = breachline
+	conflicts = breachline
+	options = !strip
+	options = !debug
+	source = Breachline-1.6.1-Linux-x64.tar.gz::https://github.com/abshar1976/breachline/releases/download/v1.6.1/Breachline-1.6.1-Linux-x64.tar.gz
+	source = breachline.desktop
+	sha256sums = 46a74ce1656c5801b32ae923a3e608b7fec2b4be0dffbb1c97bed73e5b418ef0
+	sha256sums = f17beff8039b82efbc331bbf46fe1ab7d9c70bc1ea3cf3d8ddd99f39a73f538f
+
+pkgname = breachline-bin

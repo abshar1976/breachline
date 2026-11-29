@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Breachline
+Comment=Tactical first-person shooter with ray-traced lighting
+Exec=breachline %U
+Icon=io.github.abshar1976.Breachline
+Terminal=false
+Type=Application
+Categories=Game;ActionGame;
+Keywords=fps;shooter;tactical;multiplayer;
+StartupWMClass=Breachline
