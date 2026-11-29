@@ -5,6 +5,8 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+permissions:
+  contents: write   # attach the bundle to the release
 jobs:
   flatpak:
     runs-on: ubuntu-24.04
