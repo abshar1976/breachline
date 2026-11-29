@@ -1,0 +1,130 @@
+# Installs every release download with its platform's own tools and starts the game on a real Windows / Linux
+# machine (software rendering: the runners have no GPU). The game's smoke mode (BREACHLINE_SMOKE=<ms>) opens a
+# hidden window, waits, prints  [smoke] {"menu":true,"load":"Ready",...}  and quits; a job fails unless it
+# reached "Ready". The AUR job also builds aur/breachline with makepkg, as an AUR user would.
+name: Test builds
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to test
+        required: true
+        default: v1.6.1
+permissions:
+  contents: read
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  SMOKE_MS: '150000'
+  BASE: https://github.com/${{ github.repository }}/releases/download
+
+jobs:
+  windows-zip:
+    runs-on: windows-latest
+    steps:
+      - name: Download and extract
+        shell: pwsh
+        run: |
+          $v = $env:TAG.TrimStart('v')
+          Invoke-WebRequest -Uri "$env:BASE/$env:TAG/Breachline-$v-Windows-x64.zip" -OutFile game.zip
+          Expand-Archive game.zip -DestinationPath game
+      - name: Launch
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Recurse -Filter Breachline.exe game | Select-Object -First 1
+          $env:BREACHLINE_SMOKE = $env:SMOKE_MS
+          $p = Start-Process -FilePath $exe.FullName -RedirectStandardOutput out.txt -RedirectStandardError err.txt -PassThru
+          if (-not $p.WaitForExit(240000)) { Stop-Process -Id $p.Id -Force; Write-Host 'timed out' }
+          Get-Content out.txt | Select-String -Pattern 'smoke|rror' | Select-Object -First 20
+          if (-not (Select-String -Path out.txt -Pattern '"load":"Ready"' -Quiet)) { Get-Content err.txt -Tail 40; exit 1 }
+
+  linux-tarball:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download and extract
+        run: |
+          curl -fsSL -o game.tar.gz "$BASE/$TAG/Breachline-${TAG#v}-Linux-x64.tar.gz"
+          tar xzf game.tar.gz
+      - name: Runtime libraries
+        run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgtk-3-0t64 libnss3 libasound2t64 libgbm1 libxss1 libxtst6
+      - name: Launch
+        run: |
+          cd breachline-*-linux-x64
+          BREACHLINE_SMOKE=$SMOKE_MS timeout 240 xvfb-run -a -s "-screen 0 1920x1080x24" ./breachline --no-sandbox > ../out.txt 2>&1 || true
+          grep -E '\[smoke\]|rror' ../out.txt | head -20
+          grep -q '"load":"Ready"' ../out.txt
+
+  debian-package:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Install the .deb with apt
+        run: |
+          curl -fsSL -o breachline.deb "$BASE/$TAG/Breachline-${TAG#v}-Linux-amd64.deb"
+          sudo apt-get update -q && sudo apt-get install -y -q xvfb desktop-file-utils ./breachline.deb
+      - name: Check the installed files
+        run: |
+          dpkg -s breachline | head -12
+          ls -l /opt/breachline/chrome-sandbox /usr/bin/breachline
+          desktop-file-validate /usr/share/applications/breachline.desktop
+      - name: Launch (setuid sandbox, as a normal user)
+        run: |
+          BREACHLINE_SMOKE=$SMOKE_MS timeout 240 xvfb-run -a -s "-screen 0 1920x1080x24" breachline > out.txt 2>&1 || true
+          grep -E '\[smoke\]|rror' out.txt | head -20
+          grep -q '"load":"Ready"' out.txt
+      - name: Remove
+        run: sudo apt-get remove -y breachline && test ! -e /opt/breachline/breachline
+
+  arch-package:
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    steps:
+      - name: Install with pacman
+        run: |
+          pacman -Syu --noconfirm --needed curl xorg-server-xvfb xorg-xauth
+          curl -fsSL -o breachline.pkg.tar.zst "$BASE/$TAG/breachline-${TAG#v}-1-x86_64.pkg.tar.zst"
+          pacman -U --noconfirm ./breachline.pkg.tar.zst
+      - name: Check the package
+        run: |
+          pacman -Qi breachline
+          pacman -Qkk breachline
+      - name: Launch
+        run: |
+          BREACHLINE_SMOKE=$SMOKE_MS timeout 240 xvfb-run -a -s "-screen 0 1920x1080x24" breachline --no-sandbox > out.txt 2>&1 || true
+          grep -E '\[smoke\]|rror' out.txt | head -20
+          grep -q '"load":"Ready"' out.txt
+
+  aur-pkgbuild:
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with makepkg (as an AUR user would)
+        run: |
+          pacman -Syu --noconfirm --needed base-devel namcap gtk3 nss alsa-lib libxss libxtst mesa
+          useradd -m builder
+          cp -r aur/breachline /home/builder/pkg && chown -R builder /home/builder/pkg
+          su builder -c 'cd ~/pkg && makepkg --noconfirm --cleanbuild && makepkg --printsrcinfo > /tmp/SRCINFO && diff -u .SRCINFO /tmp/SRCINFO'
+      - name: Lint and install
+        run: |
+          namcap /home/builder/pkg/PKGBUILD || true
+          namcap /home/builder/pkg/breachline-*.pkg.tar.zst || true
+          pacman -U --noconfirm /home/builder/pkg/breachline-*.pkg.tar.zst
+          pacman -Qi breachline | head -12
+
+  flatpak-bundle:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Install the .flatpak
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q flatpak xvfb dbus-x11
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//24.08
+          curl -fsSL -o breachline.flatpak "$BASE/$TAG/Breachline-${TAG#v}-Linux-x86_64.flatpak"
+          flatpak install --user -y --noninteractive ./breachline.flatpak
+          flatpak info --user io.github.abshar1976.Breachline
+      - name: Launch
+        run: |
+          timeout 240 dbus-run-session -- xvfb-run -a -s "-screen 0 1920x1080x24" flatpak run --user --env=BREACHLINE_SMOKE=$SMOKE_MS io.github.abshar1976.Breachline > out.txt 2>&1 || true
+          grep -E '\[smoke\]|rror' out.txt | head -20
+          grep -q '"load":"Ready"' out.txt
