@@ -17,7 +17,7 @@ Get the latest version from **[Releases](https://github.com/abshar1976/breachlin
 | Windows 10/11 | `Breachline-<version>-Windows-x64.zip` | Extract the folder and run `Breachline.exe`. If SmartScreen appears: *More info → Run anyway*. |
 | macOS (Apple Silicon) | `Breachline-<version>-macOS-arm64.zip` | Drag `Breachline.app` to Applications. The first time, right-click it → *Open*. |
 | Ubuntu / Debian | `Breachline-<version>-Linux-amd64.deb` | `sudo apt install ./Breachline-*.deb` |
-| Arch Linux | `breachline-<version>-1-x86_64.pkg.tar.zst` | `sudo pacman -U ./breachline-*.pkg.tar.zst`, or from the AUR: `yay -S breachline-bin` |
+| Arch Linux | `breachline-<version>-1-x86_64.pkg.tar.zst` | `sudo pacman -U ./breachline-*.pkg.tar.zst`, or from the AUR: `yay -S breachline` |
 | Any Linux (Flatpak) | `Breachline-<version>-Linux-x86_64.flatpak` | `flatpak install --user ./Breachline-*.flatpak` |
 | Any Linux | `Breachline-<version>-Linux-x64.tar.gz` | Extract and run `./breachline` |
 
@@ -42,7 +42,7 @@ Get the latest version from **[Releases](https://github.com/abshar1976/breachlin
 
 - `flatpak/`: the Flatpak manifest, AppStream metadata, desktop entry and icons. `.github/workflows/flatpak.yml`
   builds the single-file `.flatpak` and attaches it to each release.
-- `aur/breachline-bin/`: the AUR package (`PKGBUILD`, `.SRCINFO`) for the prebuilt Linux release.
+- `aur/breachline/`: the AUR package (`PKGBUILD`, `.SRCINFO`) for the prebuilt Linux release.
 
 ## License
 

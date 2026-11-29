@@ -1,5 +1,5 @@
 # Maintainer: abshar1976 <217460053+abshar1976 at users dot noreply dot github dot com>
-pkgname=breachline-bin
+pkgname=breachline
 pkgver=1.6.1
 pkgrel=1
 pkgdesc="Round-based tactical FPS built for 4 GB GPUs, with ray-traced lighting on NVIDIA RTX cards"
@@ -7,8 +7,7 @@ arch=('x86_64')
 url="https://github.com/abshar1976/breachline"
 license=('LicenseRef-Freeware')
 depends=('gtk3' 'nss' 'alsa-lib' 'libxss' 'libxtst' 'mesa')
-provides=('breachline')
-conflicts=('breachline')
+conflicts=('breachline-bin')
 options=('!strip' '!debug')
 source=("Breachline-${pkgver}-Linux-x64.tar.gz::https://github.com/abshar1976/breachline/releases/download/v${pkgver}/Breachline-${pkgver}-Linux-x64.tar.gz"
         "breachline.desktop")
