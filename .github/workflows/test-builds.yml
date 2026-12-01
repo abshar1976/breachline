@@ -128,3 +128,21 @@ jobs:
           timeout 240 dbus-run-session -- xvfb-run -a -s "-screen 0 1920x1080x24" flatpak run --user --env=BREACHLINE_SMOKE=$SMOKE_MS io.github.abshar1976.Breachline > out.txt 2>&1 || true
           grep -E '\[smoke\]|rror' out.txt | head -20
           grep -q '"load":"Ready"' out.txt
+
+  flatpak-repository:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Install from the .flatpakref (signed repository on GitHub Pages)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q flatpak xvfb dbus-x11
+          flatpak install --user -y --noninteractive https://abshar1976.github.io/breachline/breachline.flatpakref
+          flatpak remotes --user --show-details
+          flatpak remotes --user --columns=name,gpg-verify | grep -E '^breachline\s+true' || { echo 'signature checking is off'; exit 1; }
+          flatpak info --user io.github.abshar1976.Breachline
+      - name: Launch
+        run: |
+          timeout 240 dbus-run-session -- xvfb-run -a -s "-screen 0 1920x1080x24" flatpak run --user --env=BREACHLINE_SMOKE=$SMOKE_MS io.github.abshar1976.Breachline > out.txt 2>&1 || true
+          grep -E '\[smoke\]|rror' out.txt | head -20
+          grep -q '"load":"Ready"' out.txt
+      - name: Update check
+        run: flatpak update --user -y --noninteractive
