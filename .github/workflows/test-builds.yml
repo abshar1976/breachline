@@ -11,7 +11,7 @@ on:
       tag:
         description: Release tag to test
         required: true
-        default: v1.6.1
+        default: v1.7.0
 permissions:
   contents: read
 env:
@@ -137,7 +137,8 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -y -q flatpak xvfb dbus-x11
           flatpak install --user -y --noninteractive https://abshar1976.github.io/breachline/breachline.flatpakref
           flatpak remotes --user --show-details
-          flatpak remotes --user --columns=name,gpg-verify | grep -E '^breachline\s+true' || { echo 'signature checking is off'; exit 1; }
+          sed -n '/\[remote "breachline"\]/,/^\[/p' ~/.local/share/flatpak/repo/config
+          sed -n '/\[remote "breachline"\]/,/^\[/p' ~/.local/share/flatpak/repo/config | grep -q '^gpg-verify=true' || { echo 'signature checking is off'; exit 1; }
           flatpak info --user io.github.abshar1976.Breachline
       - name: Launch
         run: |

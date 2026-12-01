@@ -9,11 +9,12 @@
     <name>abshar1976</name>
   </developer>
   <description>
-    <p>Breachline is a free tactical first-person shooter. Fight waves of enemies or play Team Deathmatch on three maps, alone against bots or with friends over the network.</p>
+    <p>Breachline is a free tactical first-person shooter. Play Waves, Team Deathmatch, Hardpoint, Free-for-All or Gun Game on five maps, by day or at night, alone against bots or with friends over the network.</p>
     <ul>
-      <li>Three maps: Depot, a desert compound; Outpost, a walled village; Freight, a container port with gantry cranes</li>
-      <li>Bots with four difficulty levels that take cover, flank, call out your position and pre-aim corners</li>
-      <li>Multiplayer: Co-op Waves and Team Deathmatch over LAN or the internet, with bots filling empty slots</li>
+      <li>Five maps: Depot, Outpost, Freight, an oil Refinery and a military Airfield, each playable by day or at night with working lamps and a flashlight</li>
+      <li>Seven scanned weapons with loadouts; pick up any gun a fallen enemy drops; frag grenades, a radar and a UAV kill streak</li>
+      <li>Bots with four difficulty levels that take cover, flank, throw grenades, call out your position and pre-aim corners</li>
+      <li>Multiplayer: every mode over LAN or the internet, with bots filling empty slots</li>
       <li>Ray-traced sun shadows, bounce light and reflections on NVIDIA RTX GPUs</li>
       <li>Scanned weapons, motion-captured soldiers and photographed surfaces, tuned to run on 4 GB graphics cards</li>
     </ul>
@@ -62,6 +63,11 @@
     <color type="primary" scheme_preference="dark">#5c3a10</color>
   </branding>
   <releases>
+    <release version="1.7.0" date="2026-12-01">
+      <description>
+        <p>Night battles, two new maps (Refinery and Airfield), three new modes (Hardpoint, Free-for-All, Gun Game), four new guns with loadouts and weapon pickups, grenades, a radar and a UAV kill streak. Every mode works online.</p>
+      </description>
+    </release>
     <release version="1.6.1" date="2026-11-29">
       <description>
         <p>Ray tracing on Apple M4 Macs, faster and cleaner ray-traced lighting, two new maps, smarter bots and multiplayer.</p>
