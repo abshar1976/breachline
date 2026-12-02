@@ -115,6 +115,10 @@ jobs:
   flatpak-bundle:
     runs-on: ubuntu-24.04
     steps:
+      - name: Wait for the Flatpak build of this release (flatpak.yml runs at the same time)
+        run: |
+          for i in $(seq 1 80); do curl -fsIL -o /dev/null "$BASE/$TAG/Breachline-${TAG#v}-Linux-x86_64.flatpak" && exit 0; sleep 30; done
+          echo 'the .flatpak was never attached to the release'; exit 1
       - name: Install the .flatpak
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q flatpak xvfb dbus-x11
@@ -132,6 +136,10 @@ jobs:
   flatpak-repository:
     runs-on: ubuntu-24.04
     steps:
+      - name: Wait for the Flatpak build of this release (flatpak.yml runs at the same time)
+        run: |
+          for i in $(seq 1 80); do curl -fsIL -o /dev/null "$BASE/$TAG/Breachline-${TAG#v}-Linux-x86_64.flatpak" && { sleep 90; exit 0; }; sleep 30; done
+          echo 'the .flatpak was never attached to the release'; exit 1
       - name: Install from the .flatpakref (signed repository on GitHub Pages)
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q flatpak xvfb dbus-x11
