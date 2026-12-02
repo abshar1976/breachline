@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.abshar1976.Breachline</id>
-  <name>Breachline</name>
+  <id>io.github.abshar1976.Strikeline</id>
+  <name>Strikeline</name>
   <summary>Tactical shooter with ray-traced lighting, built for 4 GB GPUs</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>LicenseRef-proprietary</project_license>
@@ -9,7 +9,7 @@
     <name>abshar1976</name>
   </developer>
   <description>
-    <p>Breachline is a free tactical first-person shooter. Play Waves, Team Deathmatch, Hardpoint, Free-for-All or Gun Game on five maps, by day or at night, alone against bots or with friends over the network.</p>
+    <p>Strikeline is a free tactical first-person shooter. Play Waves, Team Deathmatch, Hardpoint, Free-for-All or Gun Game on five maps, by day or at night, alone against bots or with friends over the network.</p>
     <ul>
       <li>Five maps: Depot, Outpost, Freight, an oil Refinery and a military Airfield, each playable by day or at night with working lamps and a flashlight</li>
       <li>Seven scanned weapons with loadouts; pick up any gun a fallen enemy drops; frag grenades, a radar and a UAV kill streak</li>
@@ -19,24 +19,24 @@
       <li>Scanned weapons, motion-captured soldiers and photographed surfaces, tuned to run on 4 GB graphics cards</li>
     </ul>
   </description>
-  <launchable type="desktop-id">io.github.abshar1976.Breachline.desktop</launchable>
-  <url type="homepage">https://github.com/abshar1976/breachline</url>
-  <url type="bugtracker">https://github.com/abshar1976/breachline/issues</url>
+  <launchable type="desktop-id">io.github.abshar1976.Strikeline.desktop</launchable>
+  <url type="homepage">https://github.com/abshar1976/strikeline</url>
+  <url type="bugtracker">https://github.com/abshar1976/strikeline/issues</url>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/abshar1976/breachline/main/screenshots/hero.jpg</image>
+      <image>https://raw.githubusercontent.com/abshar1976/strikeline/main/screenshots/hero.jpg</image>
       <caption>The Depot map at midday</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/abshar1976/breachline/main/screenshots/gameplay.jpg</image>
+      <image>https://raw.githubusercontent.com/abshar1976/strikeline/main/screenshots/gameplay.jpg</image>
       <caption>A firefight in the Depot yard</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/abshar1976/breachline/main/screenshots/rt-on.jpg</image>
+      <image>https://raw.githubusercontent.com/abshar1976/strikeline/main/screenshots/rt-on.jpg</image>
       <caption>Ray-traced sun shadows, bounce light and reflections</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/abshar1976/breachline/main/screenshots/warehouse-rt.jpg</image>
+      <image>https://raw.githubusercontent.com/abshar1976/strikeline/main/screenshots/warehouse-rt.jpg</image>
       <caption>The warehouse with ray tracing on</caption>
     </screenshot>
   </screenshots>
@@ -63,6 +63,11 @@
     <color type="primary" scheme_preference="dark">#5c3a10</color>
   </branding>
   <releases>
+    <release version="1.7.1" date="2026-12-02">
+      <description>
+        <p>Breachline is now called Strikeline. Apple M5, M6 and newer chips are recognised, and Pro, Max and Ultra chips get full-quality ray-traced bounce light at a higher resolution.</p>
+      </description>
+    </release>
     <release version="1.7.0" date="2026-12-01">
       <description>
         <p>Night battles, two new maps (Refinery and Airfield), three new modes (Hardpoint, Free-for-All, Gun Game), four new guns with loadouts and weapon pickups, grenades, a radar and a UAV kill streak. Every mode works online.</p>

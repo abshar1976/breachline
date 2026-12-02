@@ -1,0 +1,23 @@
+pkgbase = strikeline
+	pkgdesc = Round-based tactical FPS built for 4 GB GPUs, with ray-traced lighting on NVIDIA RTX cards
+	pkgver = 1.7.1
+	pkgrel = 1
+	url = https://github.com/abshar1976/strikeline
+	arch = x86_64
+	license = LicenseRef-Freeware
+	depends = gtk3
+	depends = nss
+	depends = alsa-lib
+	depends = libxss
+	depends = libxtst
+	depends = mesa
+	conflicts = breachline
+	replaces = breachline
+	options = !strip
+	options = !debug
+	source = Strikeline-1.7.1-Linux-x64.tar.gz::https://github.com/abshar1976/strikeline/releases/download/v1.7.1/Strikeline-1.7.1-Linux-x64.tar.gz
+	source = strikeline.desktop
+	sha256sums = a4d95bc134c1f66abcde60beb09cea2d02da5df2b3db0ca7065d085c6b532838
+	sha256sums = e225509e33c77c6848c3c3bd1633838f7d97c202379a18ea212755cdf9a3bcb9
+
+pkgname = strikeline

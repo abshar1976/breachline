@@ -1,0 +1,49 @@
+app-id: io.github.abshar1976.Strikeline
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '26.08'
+command: strikeline
+separate-locales: false
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=pulseaudio
+  - --device=dri
+  # multiplayer: hosting / joining over TCP 27960, LAN game list over UDP 27961
+  - --share=network
+  # F2 screenshots are saved to Pictures/Strikeline
+  - --filesystem=xdg-pictures/Strikeline:create
+modules:
+  - name: strikeline
+    buildsystem: simple
+    build-commands:
+      - cp -r game /app/strikeline
+      - rm -f /app/strikeline/chrome-sandbox
+      - install -Dm755 strikeline.sh /app/bin/strikeline
+      - install -Dm644 io.github.abshar1976.Strikeline.desktop /app/share/applications/io.github.abshar1976.Strikeline.desktop
+      - install -Dm644 io.github.abshar1976.Strikeline.metainfo.xml /app/share/metainfo/io.github.abshar1976.Strikeline.metainfo.xml
+      - install -Dm644 icons/128.png /app/share/icons/hicolor/128x128/apps/io.github.abshar1976.Strikeline.png
+      - install -Dm644 icons/256.png /app/share/icons/hicolor/256x256/apps/io.github.abshar1976.Strikeline.png
+      - install -Dm644 icons/512.png /app/share/icons/hicolor/512x512/apps/io.github.abshar1976.Strikeline.png
+    sources:
+      - type: archive
+        url: https://github.com/abshar1976/strikeline/releases/download/v1.7.1/Strikeline-1.7.1-Linux-x64.tar.gz
+        sha256: a4d95bc134c1f66abcde60beb09cea2d02da5df2b3db0ca7065d085c6b532838
+        dest: game
+      - type: file
+        path: strikeline.sh
+      - type: file
+        path: io.github.abshar1976.Strikeline.desktop
+      - type: file
+        path: io.github.abshar1976.Strikeline.metainfo.xml
+      - type: file
+        path: icons/128.png
+        dest: icons
+      - type: file
+        path: icons/256.png
+        dest: icons
+      - type: file
+        path: icons/512.png
+        dest: icons

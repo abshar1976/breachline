@@ -1,8 +1,8 @@
-Breachline
+Strikeline
 Copyright (c) 2026 abshar1976. All rights reserved.
 
-Breachline is freeware. You may download, install and play it free of charge, and share links to the official
-releases (https://github.com/abshar1976/breachline/releases). Package maintainers may redistribute the unmodified
+Strikeline is freeware. You may download, install and play it free of charge, and share links to the official
+releases (https://github.com/abshar1976/strikeline/releases). Package maintainers may redistribute the unmodified
 release files through Linux package repositories (for example the AUR and Flathub). You may not sell the game, or
 modify and redistribute its files, without permission.
 

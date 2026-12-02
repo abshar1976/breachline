@@ -1,11 +1,8 @@
-[Flatpak Ref]
-Name=io.github.abshar1976.Breachline
-Branch=stable
-Title=Breachline
-Url=https://abshar1976.github.io/breachline/repo/
-SuggestRemoteName=breachline
-RuntimeRepo=https://dl.flathub.org/repo/flathub.flatpakrepo
-IsRuntime=false
-Homepage=https://github.com/abshar1976/breachline
-Icon=https://abshar1976.github.io/breachline/icon.png
+[Flatpak Repo]
+Title=Strikeline
+Url=https://abshar1976.github.io/strikeline/repo/
+Homepage=https://github.com/abshar1976/strikeline
+Comment=Signed Flatpak repository for the Strikeline game
+Description=Updates for Strikeline, built and signed for each release
+Icon=https://abshar1976.github.io/strikeline/icon.png
 GPGKey=mDMEaw7v4xYJKwYBBAHaRw8BAQdALVivuylYvDInKdI6xgIKE0eHNrp3zB+Hebgyu8Nmv+K0TUJyZWFjaGxpbmUgRmxhdHBhayByZXBvc2l0b3J5IDwyMTc0NjAwNTMrYWJzaGFyMTk3NkB1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20+iK8EExYKAFcWIQQFHbhr1WwS7QN0UkgkSNOxLKWXRAUCaw7v4xsUgAAAAAAEAA5tYW51MiwyLjUrMS4xMiwwLDMCGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQJEjTsSyll0TvjwEAstvhOmim82oWTpVJTEhZuTjDCgr1hTJv57A2wmDnh0YA/0JniqP9YDL4IYojUZ89W0d3QwieQT5zSN2rt2FOGdYJ
