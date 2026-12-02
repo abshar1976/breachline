@@ -1,6 +1,6 @@
 # Maintainer: abshar1976 <217460053+abshar1976 at users dot noreply dot github dot com>
 pkgname=strikeline
-pkgver=1.7.1
+pkgver=1.7.2
 pkgrel=1
 pkgdesc="Round-based tactical FPS built for 4 GB GPUs, with ray-traced lighting on NVIDIA RTX cards"
 arch=('x86_64')
@@ -12,7 +12,7 @@ replaces=('breachline')
 options=('!strip' '!debug')
 source=("Strikeline-${pkgver}-Linux-x64.tar.gz::https://github.com/abshar1976/strikeline/releases/download/v${pkgver}/Strikeline-${pkgver}-Linux-x64.tar.gz"
         "strikeline.desktop")
-sha256sums=('a4d95bc134c1f66abcde60beb09cea2d02da5df2b3db0ca7065d085c6b532838'
+sha256sums=('f9af2a68efb9e49e4bd2a5a208bf4985e25e8460fefcd55d712da62e8855498e'
             'e225509e33c77c6848c3c3bd1633838f7d97c202379a18ea212755cdf9a3bcb9')
 
 package() {

@@ -29,8 +29,8 @@ modules:
       - install -Dm644 icons/512.png /app/share/icons/hicolor/512x512/apps/io.github.abshar1976.Strikeline.png
     sources:
       - type: archive
-        url: https://github.com/abshar1976/strikeline/releases/download/v1.7.1/Strikeline-1.7.1-Linux-x64.tar.gz
-        sha256: a4d95bc134c1f66abcde60beb09cea2d02da5df2b3db0ca7065d085c6b532838
+        url: https://github.com/abshar1976/strikeline/releases/download/v1.7.2/Strikeline-1.7.2-Linux-x64.tar.gz
+        sha256: f9af2a68efb9e49e4bd2a5a208bf4985e25e8460fefcd55d712da62e8855498e
         dest: game
       - type: file
         path: strikeline.sh

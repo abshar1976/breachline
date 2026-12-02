@@ -11,7 +11,7 @@ on:
       tag:
         description: Release tag to test
         required: true
-        default: v1.7.1
+        default: v1.7.2
 permissions:
   contents: read
 env:

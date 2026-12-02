@@ -63,6 +63,11 @@
     <color type="primary" scheme_preference="dark">#5c3a10</color>
   </branding>
   <releases>
+    <release version="1.7.2" date="2026-12-02">
+      <description>
+        <p>Follow syedr7, the maker of Strikeline, on Instagram and YouTube straight from the main menu.</p>
+      </description>
+    </release>
     <release version="1.7.1" date="2026-12-02">
       <description>
         <p>Breachline is now called Strikeline. Apple M5, M6 and newer chips are recognised, and Pro, Max and Ultra chips get full-quality ray-traced bounce light at a higher resolution.</p>
