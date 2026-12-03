@@ -63,6 +63,11 @@
     <color type="primary" scheme_preference="dark">#5c3a10</color>
   </branding>
   <releases>
+    <release version="1.8.0" date="2026-12-03">
+      <description>
+        <p>Host a game and your friends join with its 6-character game code or pick it from the list of open games: no IP address and no port forwarding. Assists: hurt an enemy someone else finishes and you get an assist; in Free-for-All and Gun Game an assist counts as a kill.</p>
+      </description>
+    </release>
     <release version="1.7.2" date="2026-12-02">
       <description>
         <p>Follow syedr7, the maker of Strikeline, on Instagram and YouTube straight from the main menu.</p>

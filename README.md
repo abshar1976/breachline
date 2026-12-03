@@ -25,6 +25,11 @@ Get the latest version from **[Releases](https://github.com/abshar1976/strikelin
 | Any Linux (Flatpak, auto-updates) | [strikeline.flatpakref](https://abshar1976.github.io/strikeline/strikeline.flatpakref) | `flatpak install --user https://abshar1976.github.io/strikeline/strikeline.flatpakref`, or the `.flatpak` file from Releases. Updates arrive through `flatpak update` and software centers. |
 | Any Linux | `Strikeline-<version>-Linux-x64.tar.gz` | Extract and run `./strikeline` |
 
+**Updates:** from 1.8.0 the Windows, macOS and Linux `.tar.gz` versions update themselves. The game downloads a new
+version in the background, checks it, and installs it when you restart (or right away with *Restart now*). The `.deb`
+and Arch packages update with a newer package, and the Flatpak with `flatpak update`. On 1.7.2 or older, download 1.8.0
+once by hand.
+
 ## Features
 
 - **Five maps, day or night:** Depot, a desert compound; Outpost, a walled village; Freight, a container port; Refinery,
@@ -35,7 +40,8 @@ Get the latest version from **[Releases](https://github.com/abshar1976/strikelin
   fallen enemy drops (E), throw frag grenades (G), and earn a UAV on the radar with three kills in one life.
 - **Bots that think:** four difficulty levels that change how enemies fight: cover, flanking, grenades, call-outs,
   pre-aiming. At night they only see you near a lamp, by your muzzle flash or your flashlight.
-- **Multiplayer:** every mode, over your local network or the internet (TCP port 27960 forwarded); bots fill empty slots.
+- **Multiplayer:** every mode, online or on your local network. Host a game and friends join with its 6-character
+  game code or pick it from the list of open games: no IP address, no port forwarding. Bots fill empty slots.
 - **Ray tracing:** sun shadows, bounce light and reflections on NVIDIA RTX GPUs and on Macs with an Apple M4 or newer
   chip and 16 GB+ (M5, M6 and later included). It scales with the chip: Pro, Max and Ultra chips get full-quality bounce
   light at a higher resolution.
