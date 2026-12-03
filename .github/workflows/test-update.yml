@@ -73,7 +73,8 @@ jobs:
           Write-Host "--- $($ps1.FullName)"; Get-Content $ps1.FullName
           $src = (Get-ChildItem "$env:APPDATA\Strikeline\updates" -Recurse -Filter Strikeline.exe | Select-Object -First 1).DirectoryName
           Write-Host "--- running it by hand: src $src"
-          powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $ps1.FullName -ProcId 1 -Src $src -Dest $env:GAMEDIR -Relaunch 0 -Log "$env:RUNNER_TEMP\manual.log"
+          $env:SLUPD_PID = '1'; $env:SLUPD_SRC = $src; $env:SLUPD_DEST = $env:GAMEDIR; $env:SLUPD_RELAUNCH = '0'; $env:SLUPD_LOG = "$env:RUNNER_TEMP\manual.log"
+          powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $ps1.FullName
           Write-Host "exit $LASTEXITCODE; LICENSE now there: $(Test-Path "$env:GAMEDIR\LICENSE")"
           Get-Content "$env:RUNNER_TEMP\manual.log" -Tail 15 -ErrorAction SilentlyContinue
 
