@@ -61,6 +61,21 @@ jobs:
           if (-not $run) { Write-Host 'the game did not start again'; exit 1 }
           Write-Host "updated and restarted: $($run.Count) Strikeline processes"
           $run | Stop-Process -Force -ErrorAction SilentlyContinue
+      - name: Details if it failed
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-ChildItem "$env:APPDATA\Strikeline\updates" -Recurse -Depth 2 -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }
+          Get-Content err.txt -ErrorAction SilentlyContinue | Select-Object -Last 20
+          Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'powershell|robocopy|Strikeline' } | ForEach-Object { "$($_.ProcessId) $($_.Name) $($_.CommandLine)" }
+          $ps1 = Get-ChildItem "$env:APPDATA\Strikeline\updates" -Recurse -Filter install.ps1 -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $ps1) { Write-Host 'no install.ps1: the game never started the installer'; exit 0 }
+          Write-Host "--- $($ps1.FullName)"; Get-Content $ps1.FullName
+          $src = (Get-ChildItem "$env:APPDATA\Strikeline\updates" -Recurse -Filter Strikeline.exe | Select-Object -First 1).DirectoryName
+          Write-Host "--- running it by hand: src $src"
+          powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File $ps1.FullName -ProcId 1 -Src $src -Dest $env:GAMEDIR -Relaunch 0 -Log "$env:RUNNER_TEMP\manual.log"
+          Write-Host "exit $LASTEXITCODE; LICENSE now there: $(Test-Path "$env:GAMEDIR\LICENSE")"
+          Get-Content "$env:RUNNER_TEMP\manual.log" -Tail 15 -ErrorAction SilentlyContinue
 
   linux:
     runs-on: ubuntu-24.04
