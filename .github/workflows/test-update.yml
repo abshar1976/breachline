@@ -36,6 +36,8 @@ jobs:
           Remove-Item (Join-Path $exe.DirectoryName 'LICENSE')   # the update has to put this back
           "GAMEDIR=$($exe.DirectoryName)" >> $env:GITHUB_ENV
           Start-Process python -ArgumentList '-m', 'http.server', '8765', '--bind', '127.0.0.1' -WorkingDirectory srv
+          # wait until the pretend update server answers, or the game's first check finds nothing there
+          for ($i = 0; $i -lt 60; $i++) { try { Invoke-WebRequest http://127.0.0.1:8765/feed.json -UseBasicParsing -TimeoutSec 2 | Out-Null; break } catch { Start-Sleep 1 } }
       - name: Start the game; it should update itself and restart
         shell: pwsh
         run: |
@@ -78,6 +80,7 @@ jobs:
       - name: Start the game; it should update itself and restart
         run: |
           (cd srv && nohup python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          for i in $(seq 60); do curl -sf http://127.0.0.1:8765/feed.json >/dev/null && break; sleep 1; done
           nohup Xvfb :99 -screen 0 1920x1080x24 >/dev/null 2>&1 &
           echo "DISPLAY=:99" >> "$GITHUB_ENV"
           sleep 2
